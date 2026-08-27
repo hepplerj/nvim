@@ -17,6 +17,10 @@ return {
       min_chars = 2,
       match_case = false,
     },
+    -- don't rewrite frontmatter (id/aliases/tags) on save
+    frontmatter = {
+      enabled = false,
+    },
   },
   keys = {
     { "<leader>ch", "<cmd>Obsidian toggle_checkbox<cr>", desc = "Toggle checkbox" },
