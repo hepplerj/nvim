@@ -3,11 +3,9 @@ return {
   dependencies = {
     "nvim-lua/plenary.nvim", -- Required for git operations
   },
-  config = function()
-    require("claude-code").setup({
-      window = {
-        position = "vertical",
-      },
-    })
-  end,
+  opts = {
+    window = {
+      position = "vertical",
+    },
+  },
 }

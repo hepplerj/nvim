@@ -1,12 +1,14 @@
 return {
   "natecraddock/workspaces.nvim",
   cmd = { "WorkspacesAdd", "WorkspacesOpen" },
+  dependencies = { "nvim-telescope/telescope.nvim" },
   init = function()
-    vim.keymap.set("n", "<Leader>w", function()
+    vim.keymap.set("n", "<Leader>fw", function()
       return require("telescope").extensions.workspaces.workspaces()
-    end)
+    end, { desc = "Find workspace" })
   end,
   config = function()
+    require("telescope").load_extension("workspaces")
     require("workspaces").setup({
       path = vim.fs.normalize("~/dev/workspaces"),
       hooks = {

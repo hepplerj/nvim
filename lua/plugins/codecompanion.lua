@@ -1,5 +1,3 @@
---local prompt_library = require("~/.config/nvim/lua/plugins/jah.codecompanion.prompts")
-
 return {
   {
     "olimorris/codecompanion.nvim",
@@ -95,20 +93,6 @@ return {
           inline = { adapter = "anthropic" },
           agent = { adapter = "anthropic" },
         },
-
-        -- Display configurations
-        display = {
-          chat = {
-            -- window = {
-            --   layout = "float",
-            --   border = "rounded",
-            --   width = 0.6,
-            --   height = 0.6,
-            -- }
-          },
-        },
-
-        prompt_library = prompt_library,
       }
     end,
   },

@@ -6,8 +6,7 @@ local keymap = vim.api.nvim_set_keymap
 
 vim.keymap.set("n", "<leader>tc", function()
   if vim.g.colors_name == "duskfox" then
-    vim.cmd("colorscheme flexoki")
-    vim.api.nvim_set_option_value("background", "light", {})
+    vim.cmd("colorscheme flexoki-light")
   else
     vim.cmd("colorscheme duskfox")
   end
@@ -31,22 +30,16 @@ keymap("i", "jj", "<esc>", opts)
 keymap("n", "<leader>rc", ":luafile ~/.config/nvim/init.lua<CR>", opts)
 
 -- obsidian
--- when cursor is on a link, open it using :ObsidianFollowLink
-keymap("n", "<leader>of", ":ObsidianFollowLink<CR>", opts)
+-- when cursor is on a link, open it using :Obsidian follow_link
+keymap("n", "<leader>of", ":Obsidian follow_link<CR>", opts)
 -- show backlinks for the current note
-keymap("n", "<leader>ob", ":ObsidianBacklinks<CR>", opts)
+keymap("n", "<leader>ob", ":Obsidian backlinks<CR>", opts)
 -- create today note
-keymap("n", "<leader>ot", ":ObsidianToday<CR>", opts)
+keymap("n", "<leader>ot", ":Obsidian today<CR>", opts)
 
 -- toggleterm
 -- fire off :ToggleTerm
 keymap("n", "<leader>tt", ":ToggleTerm<CR>", opts)
-
--- spectre search
-keymap("n", "<leader>ss", ":lua require('spectre').toggle()<CR>", opts)
-keymap("n", "<leader>sw", ":lua require('spectre').open_visual({select_word=true})<CR>", opts)
-keymap("v", "<leader>sw", ":lua require('spectre').open_visual()<CR>", opts)
-keymap("n", "<leader>sp", ":lua require('spectre').open_file_search({select_word=true})<CR>", opts)
 
 function _G.set_terminal_keymaps()
   local args = { buffer = 0 }
@@ -59,13 +52,18 @@ function _G.set_terminal_keymaps()
   vim.keymap.set("t", "<C-w>", [[<C-\><C-n><C-w>]], args)
 end
 
+vim.api.nvim_create_autocmd("TermOpen", {
+  pattern = "term://*toggleterm#*",
+  callback = _G.set_terminal_keymaps,
+})
+
 -- gen.nvim
 vim.keymap.set({ "n", "v" }, "<leader>]", ":Gen<CR>")
 
 -- fzf-lua
 keymap("n", "<leader>ff", ":lua require('fzf-lua').files()<CR>", opts) -- override the default ff keymap
 keymap("n", "<leader>fg", ":lua require('fzf-lua').git_files()<CR>", opts)
-
+keymap("n", "<leader>fb", ":lua require('fzf-lua').buffers()<CR>", opts)
 
 -- menu
 -- Keyboard users
@@ -83,10 +81,3 @@ end, {})
 
 -- open code companion chat
 keymap("n", "<leader>cc", ":CodeCompanionChat<CR>", opts)
-
--- denote
-vim.keymap.set({ "n", "v" }, "<leader>nn", ":Denote note<cr>", { desc = "New note" })
-vim.keymap.set({ "n", "v" }, "<leader>nt", ":Denote title<cr>", { desc = "Change title" })
-vim.keymap.set({ "n", "v" }, "<leader>nk", ":Denote keywords<cr>", { desc = "Change keywords" })
-vim.keymap.set({ "n", "v" }, "<leader>nz", ":Denote signature<cr>", { desc = "Change signature" })
-vim.keymap.set({ "n", "v" }, "<leader>ne", ":Denote extension<cr>", { desc = "Change extension" })
