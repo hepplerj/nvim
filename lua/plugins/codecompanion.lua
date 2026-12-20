@@ -16,6 +16,7 @@ return {
         mode = { "n", "v" },
         desc = "Prompt Actions (CodeCompanion)",
       },
+      { "<leader>an", "<cmd>CodeCompanionChat<cr>", desc = "New chat (CodeCompanion)" },
       { "<leader>af", "<cmd>CodeCompanionChat Toggle<cr>", mode = { "n", "v" }, desc = "Toggle (CodeCompanion)" },
       { "<leader>ac", "<cmd>CodeCompanionChat Add<cr>", mode = "v", desc = "Add code to CodeCompanion" },
     },
@@ -25,26 +26,20 @@ return {
 
         -- Adapter configurations
         adapters = {
-          opts = {
-            -- only show adapters that I've configured
-            show_defaults = false,
+          http = {
+            opts = {
+              -- only show adapters that I've configured
+              show_defaults = false,
+            },
+
+            anthropic = function()
+              return require("codecompanion.adapters").extend("anthropic", {
+                env = { api_key = "AI_CLAUDE_API_KEY" },
+              })
+            end,
+
+            copilot = "copilot",
           },
-
-          anthropic = function()
-            return require("codecompanion.adapters").extend("anthropic", {
-              env = { api_key = "AI_CLAUDE_API_KEY" },
-            })
-          end,
-
-          copilot = function()
-            return require("codecompanion.adapters").extend("copilot", {
-              schema = {
-                model = {
-                  default = "claude-3.7-sonnet",
-                },
-              },
-            })
-          end,
         },
 
         -- Strategy configurations

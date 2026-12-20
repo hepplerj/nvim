@@ -13,6 +13,7 @@ return {
   -- highlight colors
   {
     "brenoprata10/nvim-highlight-colors",
+    opts = {},
   },
   -- just syntax
   {

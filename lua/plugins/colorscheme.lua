@@ -1,12 +1,7 @@
 return {
-  {
-    "EdenEast/nightfox.nvim",
-    lazy = false,
-    priority = 1000,
-    config = function()
-      vim.cmd("colorscheme duskfox")
-    end,
-  },
+  -- tell LazyVim the colorscheme so it doesn't load tokyonight first
+  { "LazyVim/LazyVim", opts = { colorscheme = "duskfox" } },
+  { "EdenEast/nightfox.nvim", lazy = false, priority = 1000 },
   { "kepano/flexoki-neovim", name = "flexoki" },
   {
     "mvllow/modes.nvim",

@@ -18,16 +18,13 @@ keymap("n", "<A-k>", ":m .-2<CR>==", opts)
 
 -- Built-in undo
 vim.cmd("packadd nvim.undotree")
-vim.keymap.set("n", "<leader>u", require("undotree").open)
+vim.keymap.set("n", "<leader>U", require("undotree").open, { desc = "Undotree" })
 
 -- insert @done(<date>) to end of line, ensuring a space before it
 keymap("n", "<leader>dt", "A @done(<C-r>=strftime('%Y-%m-%d')<CR>)<esc>", opts)
 
 -- quick exit by typing jj
 keymap("i", "jj", "<esc>", opts)
-
--- reload config file
-keymap("n", "<leader>rc", ":luafile ~/.config/nvim/init.lua<CR>", opts)
 
 -- obsidian
 -- when cursor is on a link, open it using :Obsidian follow_link
@@ -71,13 +68,8 @@ vim.keymap.set("n", "<C-t>", function()
   require("menu").open("default")
 end, {})
 
--- mouse users + nvimtree users!
+-- mouse users
 vim.keymap.set("n", "<RightMouse>", function()
   vim.cmd.exec('"normal! \\<RightMouse>"')
-
-  local options = vim.bo.ft == "NvimTree" and "nvimtree" or "default"
-  require("menu").open(options, { mouse = true })
+  require("menu").open("default", { mouse = true })
 end, {})
-
--- open code companion chat
-keymap("n", "<leader>cc", ":CodeCompanionChat<CR>", opts)

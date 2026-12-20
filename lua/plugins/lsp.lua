@@ -9,6 +9,8 @@ return {
         "shfmt",
         "tailwindcss-language-server",
         "css-lsp",
+        "fixjson",
+        "prettierd",
       })
     end,
   },
