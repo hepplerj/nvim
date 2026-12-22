@@ -5,10 +5,10 @@ local opts = { noremap = true, silent = true }
 local keymap = vim.api.nvim_set_keymap
 
 vim.keymap.set("n", "<leader>tc", function()
-  if vim.g.colors_name == "duskfox" then
-    vim.cmd("colorscheme flexoki-light")
+  if vim.g.colors_name == "warm-burnout-dark" then
+    vim.cmd.colorscheme("warm-burnout-light")
   else
-    vim.cmd("colorscheme duskfox")
+    vim.cmd.colorscheme("warm-burnout-dark")
   end
 end, { desc = "Toggle colorscheme" })
 

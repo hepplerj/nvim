@@ -1,8 +1,28 @@
 return {
-  -- tell LazyVim the colorscheme so it doesn't load tokyonight first
-  { "LazyVim/LazyVim", opts = { colorscheme = "duskfox" } },
-  { "EdenEast/nightfox.nvim", lazy = false, priority = 1000 },
-  { "kepano/flexoki-neovim", name = "flexoki" },
+  -- disable LazyVim's built-in colorschemes so they can't sneak in
+  { "folke/tokyonight.nvim", enabled = false },
+  { "catppuccin/nvim", enabled = false },
+
+  -- tell LazyVim to load warm-burnout-dark on startup
+  {
+    "LazyVim/LazyVim",
+    opts = {
+      colorscheme = "warm-burnout-dark",
+    },
+  },
+
+  -- warm-burnout's Neovim files live in nvim/, so add it to rtp in `init`
+  -- before LazyVim's priority-10000 config invokes :colorscheme
+  {
+    "felipefdl/warm-burnout",
+    name = "warm-burnout",
+    lazy = false,
+    priority = 1000,
+    init = function(plugin)
+      vim.opt.rtp:append(plugin.dir .. "/nvim")
+    end,
+  },
+
   {
     "mvllow/modes.nvim",
     config = function()
